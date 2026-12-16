@@ -1,0 +1,7 @@
+github-guide.pdf
+*.tmp.md
+*.tmp.html
+node_modules/
+__pycache__/
+.vs/
+.vscode/

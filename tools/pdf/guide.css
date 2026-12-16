@@ -1,0 +1,12 @@
+/* Az útmutató saját dobozai és képei */
+.trap { border-left: 3pt solid #b00020; background: #fdf0f2; padding: 5pt 10pt; margin: 7pt 0; break-inside: avoid; }
+.decision { border-left: 3pt solid #1f6feb; background: #eef4ff; padding: 5pt 10pt; margin: 7pt 0; break-inside: avoid; }
+.trap p, .decision p { margin: 3pt 0; }
+p.figure img { max-width: 100%; }
+
+/* Borító két intézménnyel: címer balra és jobbra, azonos magassággal, alatta a centrum és az iskola neve. */
+.cover-school.cover-two { justify-content: space-between; align-items: flex-start; gap: 24pt; }
+.cover-two .cover-inst { display: flex; flex-direction: column; align-items: flex-start; gap: 8pt; }
+.cover-two .cover-inst-right { align-items: flex-end; text-align: right; }
+.cover-two .cover-inst img { height: 78pt; width: auto; }
+.cover-two .cover-inst p { font-size: 11pt; }
