@@ -384,7 +384,7 @@ A `git merge <ág>` a megnevezett ágat fésüli bele **abba az ágba, amelyiken
 
 <div class="trap">
 
-**Tipikus hiba**: az összefésülésnél a terminálban megnyílik egy **szövegszerkesztő**, és nem tudsz kilépni belőle. A Git az összefésülő commit üzenetét kéri, és előre ki is töltötte. Hogy melyik szerkesztő nyílik meg, az a Git telepítésekor választott beállítástól függ. Ha a Visual Studio Code egy füle nyílik meg (`MERGE_MSG`), mentsd el, és zárd be a fület. Ha a szerkesztő a Vim (a terminálban marad, az ablak alján a fájl neve áll, és a begépelt betűk nem jelennek meg), írd be: `:wq`, majd nyomj **Enter**t: ez elmenti az üzenetet, és kilép. Elkerülheted, ha a parancs végére odaírod: `git merge welcome-text --no-edit`.
+**Tipikus hiba**: az összefésülésnél a terminálban megnyílik egy **szövegszerkesztő**, és nem tudsz kilépni belőle. A Git az összefésülő commit üzenetét kéri, és előre ki is töltötte. Hogy melyik szerkesztő nyílik meg, az a Git telepítésekor választott beállítástól függ. Ha a Visual Studio Code egy füle nyílik meg (`MERGE_MSG`), mentsd el, és zárd be a fület. Ha a szerkesztő a Vim (a terminálban marad, az ablak alján a fájl neve áll, és a begépelt betűk nem jelennek meg), nyomd meg az **Esc** billentyűt, írd be: `:wq`, majd nyomj **Enter**t: ez elmenti az üzenetet, és kilép. Az **Esc** akkor kell, ha közben már gépeltél: nélküle a `:wq` is az üzenet szövegébe kerül. Elkerülheted, ha a parancs végére odaírod: `git merge welcome-text --no-edit`.
 
 </div>
 
@@ -578,7 +578,7 @@ Néhány szabály, amely a legtöbb bajt megelőzi:
 | A lista alatt `(END)` vagy `:` áll, és a terminál nem fogad parancsot. | Nyitva van a Git lapozója (`git log`, `git branch -a` után). | Nyomd meg a **q** betűt. |
 | `error: the branch '…' is not fully merged.` | Olyan ágat törölnél, amelynek a commitjai még nincsenek beolvasztva. | Előbb olvaszd be. Ha biztosan nem kell a munka: `git branch -D <ág>`. |
 | `! [rejected] … (fetch first)` a pushnál. | A GitHubon van olyan commit, amely nálad nincs (a csapattársad közben feltöltött). | Pull, utána Push. |
-| `fatal: Need to specify how to reconcile divergent branches.` | Neked is van fel nem töltött commitod, és a GitHubon is van új: a `git pull` nem tudja, hogyan fésülje össze. | `git pull --no-rebase`. Egyszer s mindenkorra: `git config --global pull.rebase false`. |
+| `fatal: Need to specify how to reconcile divergent branches.` | Neked is van fel nem töltött commitod, és a GitHubon is van új: a `git pull` nem tudja, hogyan fésülje össze. | `git pull --no-rebase --no-edit`. Egyszer s mindenkorra: `git config --global pull.rebase false`; ezután a sima `git pull` is összefésül, de az üzenethez szövegszerkesztőt nyithat (8.8. rész). |
 | A GitHubon az alapág nem változott, pedig összefésültél. | Az összefésülés csak a gépeden készült el. | Push az alapágon. |
 | A csapattársad nem tud feltölteni: 403-as hiba, `Permission … denied`. | Nem közreműködő a repóban, vagy még nem fogadta el a meghívót. | 7.2. rész; a meghívó elfogadása (8.2. rész). |
 

@@ -68,7 +68,7 @@ Ha a repó privát lett, pedig publikusat kértek (vagy fordítva), nem kell új
 3. A **Change repository visibility** sorban kattints a **Change visibility** gombra, és válaszd a **Change to public** vagy a **Change to private** lehetőséget.
 4. A GitHub több lépésben megerősítést kér (el kell olvasnod és jóvá kell hagynod, mivel jár a váltás), a végén a jelszavadat is kérheti.
 
-<p class="figure"><img src="img/common/06-change-visibility.png" style="width: 95%" alt="A Danger Zone a Change visibility gombbal és a lenyitott menüvel"></p>
+<p class="figure"><img src="img/common/06-change-visibility.png" style="width: 85%" alt="A Danger Zone a Change visibility gombbal és a lenyitott menüvel"></p>
 
 | Mit csinálsz? | Mi az elvárt eredmény? |
 |---|---|

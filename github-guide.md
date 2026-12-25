@@ -725,7 +725,7 @@ user.name=Teszt Elek
 user.email=teszt.elek@email.com
 ```
 
-Ha a két sor ott van a saját adataiddal, nincs teendőd. Ha hiányzik, add meg:
+Ha a két sor ott van a saját adataiddal, nincs teendőd. Ha hiányzik (vagy a Git ezt írja ki: `fatal: unable to read config file …`, mert még soha semmi nem volt beállítva), add meg:
 
 ```text
 PS …\flower-shop-cli> git config --global user.name "Teszt Elek"
@@ -831,7 +831,7 @@ A `-m` után idézőjelben áll az üzenet. A szögletes zárójelben az ág nev
 
 <div class="trap">
 
-**Tipikus hiba**: lemarad a `-m "…"`. Ilyenkor a Git egy szövegszerkesztőt nyit meg, és ott várja az üzenetet. Ha ebbe belekerültél: zárd be a megnyílt szerkesztőt mentés nélkül, és add ki újra a parancsot a `-m` kapcsolóval.
+**Tipikus hiba**: lemarad a `-m "…"`. Ilyenkor a Git egy szövegszerkesztőt nyit meg, és ott várja az üzenetet. Ha ebbe belekerültél: zárd be a megnyílt szerkesztőt mentés nélkül, és add ki újra a parancsot a `-m` kapcsolóval. Ha a szerkesztő a Vim (a terminálban marad, és nem reagál a megszokott módon), nyomd meg az **Esc** billentyűt, írd be: `:q!`, majd nyomj **Enter**t. A commit ilyenkor nem készül el (*Aborting commit due to empty commit message.*), a kijelölt fájlok megmaradnak.
 
 </div>
 
@@ -979,6 +979,7 @@ A `.gitignore` csak azokra a fájlokra hat, amelyeket a Git még nem követ. Ha 
 
 ```text
 PS …\flower-shop-cli> git rm -r --cached __pycache__
+PS …\flower-shop-cli> git add .gitignore
 PS …\flower-shop-cli> git commit -m "A __pycache__ kivétele a repóból"
 PS …\flower-shop-cli> git push
 ```
@@ -997,12 +998,14 @@ A Git hibaüzenetei hosszúak, de az első sor mindig megmondja a lényeget. Olv
 | `error: remote origin already exists.` | A távoli cím már be van állítva. | Nem kell újra megadni. A jelenlegit a `git remote -v` mutatja; rossz címet a `git remote set-url origin <cím>` javít. |
 | `error: src refspec main does not match any` | Nincs `main` nevű ágad (még `master` a neve), vagy még egyetlen commit sincs. | `git branch -M main`; ha nincs commit: `git add .` és `git commit -m "…"`, majd újra push. |
 | `fatal: No configured push destination.` | A helyi repó nem tudja, hová töltsön fel. | 4.5. rész: `git remote add origin <cím>`, majd `git push -u origin main`. |
-| `! [rejected] main -> main (fetch first)` … `Updates were rejected because the remote contains work that you do not have locally.` | A GitHubon van olyan commit, ami nálad nincs (másik gépről töltötted fel, vagy a weben hoztad létre). | `git pull`, utána `git push`. |
-| `fatal: Need to specify how to reconcile divergent branches.` | A `git pull` nem tudja, hogyan fésülje össze a két gépen készült commitokat. | `git pull --no-rebase`, utána `git push`. |
+| `fatal: The current branch main has no upstream branch.` | A távoli cím megvan, de a `main` ágat még nem töltötted fel, ezért a Git nem tudja, hová tartozik. | `git push -u origin main` (4.5. rész); utána már elég a `git push`. |
+| `! [rejected] main -> main (fetch first)` … `Updates were rejected because the remote contains work that you do not have locally.` | A GitHubon van olyan commit, ami nálad nincs (másik gépről töltötted fel, vagy a weben hoztad létre). | `git pull`, utána `git push`. Ha szövegszerkesztő nyílik meg, az összefésülés üzenetét kéri: a kilépést a 8.8. rész mutatja meg. Ha ez az **első** feltöltés, a GitHubon nem üres a repó: 4.4. rész, „Tipikus hiba”. |
+| `fatal: Need to specify how to reconcile divergent branches.` | A `git pull` nem tudja, hogyan fésülje össze a két gépen készült commitokat. | `git pull --no-rebase --no-edit`, utána `git push`. (A `--no-edit` miatt nem nyílik meg szövegszerkesztő.) |
 | `fatal: User cancelled dialog.`, utána a terminál ezt kérdezi: `Username for 'https://github.com':` | Bezártad a *Connect to GitHub* ablakot, a Git ezért a terminálban kérné a nevet és a jelszót (jelszóval a GitHub nem enged feltölteni). | **Ctrl + C**, majd add ki újra a `git push` parancsot, és az ablakban jelentkezz be a böngészővel. |
 | `remote: Repository not found.` | Rossz a cím, vagy privát a repó, és nem azzal a fiókkal vagy belépve, amelyik látja. | Ellenőrizd a címet (`git remote -v`) és a Hitelesítőadat-kezelőt (7.4. rész). |
 | `remote: Permission to … denied to …` (403) | A gépen más GitHub-fiók jelszava van eltárolva. | Hitelesítőadat-kezelő: a `git:https://github.com` bejegyzés eltávolítása (7.4. rész), majd újra `git push`. |
 | A lista alatt `(END)` vagy `:` áll, és a terminál nem fogad parancsot. | Nyitva van a Git lapozója (például `git log` után). | Nyomd meg a **q** betűt. |
+| A `git status` listájában ilyen név áll: `"\303\241rv\303\255z.txt"` | Nem hiba: ékezetes fájlnév (itt: `árvíz.txt`). A Git az ékezetes betűket kódszámokkal írja ki. | Nincs teendőd; a GitHubon a név helyesen látszik. Egyszerűbb, ha a fájlok nevében nem használsz ékezetet. |
 | `warning: in the working copy of '…', LF will be replaced by CRLF the next time Git touches it` | Nem hiba: a Git egységesíti a sorvégeket a Windows és a többi rendszer között. | Nincs teendőd. |
 
 <div class="trap">
@@ -1556,7 +1559,7 @@ A `-m` után idézőjelek között áll a commit üzenete. A válasz első sorá
 
 <div class="trap">
 
-**Tipikus hiba**: lemarad a `-m "…"`. Ilyenkor a Git egy szövegszerkesztőt nyit meg a terminálban, és ott várja az üzenetet. Ha ebbe belekerültél: zárd be a megnyílt szerkesztőt mentés nélkül, és add ki újra a parancsot a `-m` kapcsolóval.
+**Tipikus hiba**: lemarad a `-m "…"`. Ilyenkor a Git egy szövegszerkesztőt nyit meg a terminálban, és ott várja az üzenetet. Ha ebbe belekerültél: zárd be a megnyílt szerkesztőt mentés nélkül, és add ki újra a parancsot a `-m` kapcsolóval. Ha a szerkesztő a Vim (a terminálban marad, és nem reagál a megszokott módon), nyomd meg az **Esc** billentyűt, írd be: `:q!`, majd nyomj **Enter**t. A commit ilyenkor nem készül el (*Aborting commit due to empty commit message.*), a kijelölt fájlok megmaradnak.
 
 </div>
 
@@ -1750,9 +1753,11 @@ A `git rm -r --cached .` **nem töröl fájlt a gépedről**: csak azt mondja a 
 | `error: remote origin already exists.` | A távoli cím már be van állítva. | Nem kell újra megadni. A jelenlegit a `git remote -v` mutatja; rossz címet a `git remote set-url origin <cím>` javít. |
 | `error: src refspec main does not match any` | Nincs `main` nevű ágad (még `master` a neve), vagy még egyetlen commit sincs. | `git branch -M main`; ha nincs commit: `git add .` és `git commit -m "…"`, majd újra push. |
 | `fatal: No configured push destination.` | A helyi repó nem tudja, hová töltsön fel. | 6.5. rész: `git remote add origin <cím>`, majd `git push -u origin main`. |
-| `! [rejected] main -> main (fetch first)` … `Updates were rejected because the remote contains work that you do not have locally.` | A GitHubon van olyan commit, ami nálad nincs (másik gépről töltötted fel, vagy a weben hoztad létre). | `git pull`, utána `git push`. |
-| `fatal: Need to specify how to reconcile divergent branches.` | A `git pull` nem tudja, hogyan fésülje össze a két gépen készült commitokat. | `git pull --no-rebase`, utána `git push`. |
+| `fatal: The current branch main has no upstream branch.` | A távoli cím megvan, de a `main` ágat még nem töltötted fel, ezért a Git nem tudja, hová tartozik. | `git push -u origin main` (6.5. rész); utána már elég a `git push`. |
+| `! [rejected] main -> main (fetch first)` … `Updates were rejected because the remote contains work that you do not have locally.` | A GitHubon van olyan commit, ami nálad nincs (másik gépről töltötted fel, vagy a weben hoztad létre). | `git pull`, utána `git push`. Ha szövegszerkesztő nyílik meg, az összefésülés üzenetét kéri: a kilépést a 8.8. rész mutatja meg. Ha ez az **első** feltöltés, a GitHubon nem üres a repó: 6.4. rész, „Tipikus hiba”. |
+| `fatal: Need to specify how to reconcile divergent branches.` | A `git pull` nem tudja, hogyan fésülje össze a két gépen készült commitokat. | `git pull --no-rebase --no-edit`, utána `git push`. (A `--no-edit` miatt nem nyílik meg szövegszerkesztő.) |
 | A lista alatt `(END)` vagy `:` áll, és a terminál nem fogad parancsot. | Nyitva van a Git lapozója (például `git log` után). | Nyomd meg a **q** betűt. |
+| A `git status` listájában ilyen név áll: `"\303\241rv\303\255z.txt"` | Nem hiba: ékezetes fájlnév (itt: `árvíz.txt`). A Git az ékezetes betűket kódszámokkal írja ki. | Nincs teendőd; a GitHubon a név helyesen látszik. Egyszerűbb, ha a fájlok nevében nem használsz ékezetet. |
 | `fatal: User cancelled dialog.`, utána a terminál ezt kérdezi: `Username for 'https://github.com':` | Bezártad a *Connect to GitHub* ablakot, a Git ezért a terminálban kérné a nevet és a jelszót (jelszóval a GitHub nem enged feltölteni). | **Ctrl + C**, majd add ki újra a `git push` parancsot, és az ablakban jelentkezz be a böngészővel. |
 | `remote: Repository not found.` | Rossz a cím, vagy privát a repó, és nem azzal a fiókkal vagy belépve, amelyik látja. | Ellenőrizd a címet (`git remote -v`) és a Hitelesítőadat-kezelőt. |
 | `remote: Permission to … denied to …` (403) | A gépen más GitHub-fiók bejelentkezése van eltárolva. | Hitelesítőadat-kezelő: a `git:https://github.com` bejegyzés eltávolítása (7.4. rész), majd újra `git push`. |
@@ -1850,7 +1855,7 @@ Ha a repó privát lett, pedig publikusat kértek (vagy fordítva), nem kell új
 3. A **Change repository visibility** sorban kattints a **Change visibility** gombra, és válaszd a **Change to public** vagy a **Change to private** lehetőséget.
 4. A GitHub több lépésben megerősítést kér (el kell olvasnod és jóvá kell hagynod, mivel jár a váltás), a végén a jelszavadat is kérheti.
 
-<p class="figure"><img src="img/common/06-change-visibility.png" style="width: 95%" alt="A Danger Zone a Change visibility gombbal és a lenyitott menüvel"></p>
+<p class="figure"><img src="img/common/06-change-visibility.png" style="width: 85%" alt="A Danger Zone a Change visibility gombbal és a lenyitott menüvel"></p>
 
 | Mit csinálsz? | Mi az elvárt eredmény? |
 |---|---|
@@ -2262,7 +2267,7 @@ A `git merge <ág>` a megnevezett ágat fésüli bele **abba az ágba, amelyiken
 
 <div class="trap">
 
-**Tipikus hiba**: az összefésülésnél a terminálban megnyílik egy **szövegszerkesztő**, és nem tudsz kilépni belőle. A Git az összefésülő commit üzenetét kéri, és előre ki is töltötte. Hogy melyik szerkesztő nyílik meg, az a Git telepítésekor választott beállítástól függ. Ha a Visual Studio Code egy füle nyílik meg (`MERGE_MSG`), mentsd el, és zárd be a fület. Ha a szerkesztő a Vim (a terminálban marad, az ablak alján a fájl neve áll, és a begépelt betűk nem jelennek meg), írd be: `:wq`, majd nyomj **Enter**t: ez elmenti az üzenetet, és kilép. Elkerülheted, ha a parancs végére odaírod: `git merge welcome-text --no-edit`.
+**Tipikus hiba**: az összefésülésnél a terminálban megnyílik egy **szövegszerkesztő**, és nem tudsz kilépni belőle. A Git az összefésülő commit üzenetét kéri, és előre ki is töltötte. Hogy melyik szerkesztő nyílik meg, az a Git telepítésekor választott beállítástól függ. Ha a Visual Studio Code egy füle nyílik meg (`MERGE_MSG`), mentsd el, és zárd be a fület. Ha a szerkesztő a Vim (a terminálban marad, az ablak alján a fájl neve áll, és a begépelt betűk nem jelennek meg), nyomd meg az **Esc** billentyűt, írd be: `:wq`, majd nyomj **Enter**t: ez elmenti az üzenetet, és kilép. Az **Esc** akkor kell, ha közben már gépeltél: nélküle a `:wq` is az üzenet szövegébe kerül. Elkerülheted, ha a parancs végére odaírod: `git merge welcome-text --no-edit`.
 
 </div>
 
@@ -2456,7 +2461,7 @@ Néhány szabály, amely a legtöbb bajt megelőzi:
 | A lista alatt `(END)` vagy `:` áll, és a terminál nem fogad parancsot. | Nyitva van a Git lapozója (`git log`, `git branch -a` után). | Nyomd meg a **q** betűt. |
 | `error: the branch '…' is not fully merged.` | Olyan ágat törölnél, amelynek a commitjai még nincsenek beolvasztva. | Előbb olvaszd be. Ha biztosan nem kell a munka: `git branch -D <ág>`. |
 | `! [rejected] … (fetch first)` a pushnál. | A GitHubon van olyan commit, amely nálad nincs (a csapattársad közben feltöltött). | Pull, utána Push. |
-| `fatal: Need to specify how to reconcile divergent branches.` | Neked is van fel nem töltött commitod, és a GitHubon is van új: a `git pull` nem tudja, hogyan fésülje össze. | `git pull --no-rebase`. Egyszer s mindenkorra: `git config --global pull.rebase false`. |
+| `fatal: Need to specify how to reconcile divergent branches.` | Neked is van fel nem töltött commitod, és a GitHubon is van új: a `git pull` nem tudja, hogyan fésülje össze. | `git pull --no-rebase --no-edit`. Egyszer s mindenkorra: `git config --global pull.rebase false`; ezután a sima `git pull` is összefésül, de az üzenethez szövegszerkesztőt nyithat (8.8. rész). |
 | A GitHubon az alapág nem változott, pedig összefésültél. | Az összefésülés csak a gépeden készült el. | Push az alapágon. |
 | A csapattársad nem tud feltölteni: 403-as hiba, `Permission … denied`. | Nem közreműködő a repóban, vagy még nem fogadta el a meghívót. | 7.2. rész; a meghívó elfogadása (8.2. rész). |
 

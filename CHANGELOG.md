@@ -1,5 +1,20 @@
 # Változások
 
+## [1.0.1] – 2026-12-25
+
+https://github.com/JuhaszZoltan/GitHubGuide2026/releases/tag/v1.0.1
+
+Javítások a 4., a 6. és a 8. fejezetben, a parancsok újbóli lefuttatása után.
+
+- 4.9., 6.9. rész: két új sor a hibatáblában (`no upstream branch`; ékezetes fájlnév a `git status` listájában); a visszautasított push sora arra az esetre is, ha a GitHubon nem üres a repó.
+- 4.9., 6.9., 8.10. rész: a szétvált ágaknál `git pull --no-rebase --no-edit`, így nem nyílik meg szövegszerkesztő.
+- 4.2. rész: mit ír ki a Git, ha még soha semmi nem volt beállítva.
+- 4.3., 6.3. rész: kilépés a Vimből, ha lemaradt a `-m`.
+- 8.8. rész: a Vimből való kilépés az **Esc** billentyűvel kezdődik.
+- 4.8. rész: a `.gitignore` is bekerül a javító commitba.
+- PDF: három táblázat eltűnt fejsora újra látszik; egy számozott lépés és a hozzá tartozó kód nem kerül külön oldalra; a 7.4. rész doboza visszakerült a szövege mellé.
+- A kiadás oldalán lévő „Source code” csomagban csak a README, a licenc és a változásnapló van; az útmutató maga a PDF.
+
 ## [1.0] – 2026-12-16
 
 https://github.com/JuhaszZoltan/GitHubGuide2026/releases/tag/v1.0

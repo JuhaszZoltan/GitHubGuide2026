@@ -1,0 +1,9 @@
+# A kiadások oldalán a GitHub magától ad egy-egy „Source code” csomagot (zip és tar.gz).
+# Ezekben elég a README, a licenc és a változásnapló: az útmutató a PDF. A forrás, a képek
+# és a PDF-építő eszközök a repóban maradnak, csak a csomagból maradnak ki.
+/github-guide.md export-ignore
+/src export-ignore
+/img export-ignore
+/tools export-ignore
+/.gitignore export-ignore
+/.gitattributes export-ignore
