@@ -16,6 +16,7 @@ PARTS = [
     "70-github-web.md",
     "80-branches.md",
     "90-undo.md",
+    "100-team-on-github.md",
 ]
 
 body = [(SRC / part).read_text(encoding="utf-8").strip() for part in PARTS]

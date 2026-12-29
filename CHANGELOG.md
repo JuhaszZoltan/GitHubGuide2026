@@ -1,5 +1,13 @@
 # Változások
 
+## [1.1.0] – 2026-12-29
+
+https://github.com/JuhaszZoltan/GitHubGuide2026/releases/tag/v1.1.0
+
+- Új, 10. fejezet: csapatmunka a GitHubon. Feladatok felvétele (issue), feladattábla, pull request nyitása, kódátnézés, javítás az átnézés után, ütközés a pull requestben, beolvasztás és takarítás, hibakereső, ellenőrzőlista.
+- 8.6., 8.9. rész: hivatkozás az új fejezetre.
+- A korábbi fejezetek száma nem változott.
+
 ## [1.0.1] – 2026-12-25
 
 https://github.com/JuhaszZoltan/GitHubGuide2026/releases/tag/v1.0.1

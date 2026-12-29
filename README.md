@@ -19,6 +19,7 @@ Képernyőképes útmutató kezdőknek: a GitHub-fióktól a beadott repóig, a 
 | 7. | A repó a GitHub weboldalán | `src/70-github-web.md` | másodvéleményre vár |
 | 8. | Csoportmunka: ágak, összefésülés, szinkron | `src/80-branches.md` | másodvéleményre vár |
 | 9. | Ha valami elromlott: visszaállás egy korábbi állapotra | `src/90-undo.md` | másodvéleményre vár |
+| 10. | Csapatmunka a GitHubon: issue, pull request, kódátnézés | `src/100-team-on-github.md` | másodvéleményre vár |
 
 Az egybefűzött szöveg a `github-guide.md`, a kész PDF a kiadások (Releases) között található.
 
@@ -36,12 +37,13 @@ A képernyőképek és a kimenetek Windowson készültek: Visual Studio 2026 (18
 
 ## Amit még nem próbáltunk ki
 
-A lépések és a képernyőképek valódi gépen, végigkattintva készültek. Négy dolog kivétel: ezek leírása dokumentáció és a menüfeliratok alapján áll, élesben még nem ellenőriztük őket.
+A lépések és a képernyőképek valódi gépen, végigkattintva készültek. Öt dolog kivétel: ezek leírása dokumentáció és a menüfeliratok alapján áll, élesben még nem ellenőriztük őket.
 
 - **8.6. rész:** a Visual Studio *Merge branches* ablaka olyankor, amikor nincs várható ütközés (csak az ütközést jelző változatot láttuk).
 - **8.6. rész:** az ág törlése a Git Repository ablakban (*Delete*): a menüpontot láttuk, a törlést nem futtattuk le.
 - **8.5. rész:** a csapattárs feltöltött ágának kiválasztása az ágválasztó *Remotes* fülén.
 - **8.6. rész:** a pull request gombfeliratai a GitHub weboldalán (*Compare & pull request*, *Create pull request*, *Merge pull request*, *Confirm merge*).
+- **10. fejezet:** a GitHub weboldalán végzett lépések és gombfeliratok (issue, feladattábla, pull request, kódátnézés). A fejezet Git-parancsait lefuttattuk, a weboldal lépéseit két fiókkal még nem kattintottuk végig, ezért képernyőkép sincs hozzájuk.
 
 Ha valamelyik nálad másképp működik, jelezd egy issue-ban.
 

@@ -25,7 +25,7 @@ Licenc: [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed
 
 ## Az útmutatóról
 
-**Mi a cél?** Hogy a programod a saját gépedről biztosan eljusson a GitHubra, és ott az oktatód megtalálja: repót hozol létre a projektedből, a változásokat feltöltöd, a repóba mappákat és fájlokat teszel, privát repónál pedig hozzáférést adsz az oktatódnak. A két utolsó fejezet azt mutatja meg, hogyan dolgozhattok **többen ugyanazon a repón** úgy, hogy ne írjátok felül egymás munkáját, és hogyan állhatsz vissza egy korábbi állapotra, ha valami elromlott.
+**Mi a cél?** Hogy a programod a saját gépedről biztosan eljusson a GitHubra, és ott az oktatód megtalálja: repót hozol létre a projektedből, a változásokat feltöltöd, a repóba mappákat és fájlokat teszel, privát repónál pedig hozzáférést adsz az oktatódnak. Az utolsó három fejezet azt mutatja meg, hogyan dolgozhattok **többen ugyanazon a repón** úgy, hogy ne írjátok felül egymás munkáját, hogyan állhatsz vissza egy korábbi állapotra, ha valami elromlott, és hogyan osztjátok el és nézitek át egymás munkáját a GitHubon.
 
 **Kinek szól?** Annak, aki Visual Studio Code-ban (például Pythonban vagy webes nyelveken) vagy Visual Studióban (például C#-ban) programozik, és a munkáját GitHubon kell beadnia vagy ott szeretné tárolni. Előismeret nem kell hozzá.
 
@@ -40,6 +40,7 @@ Licenc: [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed
 - **7. fejezet:** amit a GitHub weboldalán kell elvégezned: az oktatód felvétele privát repóhoz, a láthatóság váltása, kijelentkezés közös gépen.
 - **8. fejezet:** csoportmunka: ágak, összefésülés, ütközések feloldása, szinkron.
 - **9. fejezet:** ha valami elromlott: visszaállás egy korábbi állapotra.
+- **10. fejezet:** csapatmunka a GitHubon: feladatok (issue), feladattábla, pull request, kódátnézés.
 
 **Melyik fejezetet olvasd?** Nem kell mindet: válaszd ki a saját utadat.
 
@@ -48,6 +49,7 @@ Licenc: [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed
 | Visual Studio Code | 1–2. fejezet → 3. fejezet (vagy 4.) → 7. fejezet |
 | Visual Studio | 1–2. fejezet → 5. fejezet (vagy 6.) → 7. fejezet |
 | Csapatban, közös repón | az előzőek után a 8. fejezet |
+| Vizsgaremeken vagy hosszabb csapatprojekten | az előzőek után a 8. és a 10. fejezet |
 | Elrontottál valamit, és vissza kellene állni | 9. fejezet |
 
 A felületi és a terminálos fejezet (3. és 4., illetve 5. és 6.) ugyanazt tanítja kétféle úton: elég az egyiket végigcsinálnod, de érdemes mindkettőt ismerned. A lépések után álló **Ellenőrizd** táblák megmutatják, honnan tudod, hogy sikerült; a **Tipikus hiba** dobozok azt, amin a legtöbben elakadnak.

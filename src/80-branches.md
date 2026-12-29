@@ -202,7 +202,7 @@ Elkészültél a feladattal, a program fordul és fut. Most kerül be a munkád 
 
 <div class="decision">
 
-**Jó tudni**: az összefésülést a GitHub weboldalán is kérheted, ez a **pull request**. Az ág feltöltése után a repó főoldalán sárga sáv jelenik meg a **Compare & pull request** gombbal (a Visual Studio a Push utáni kék sávban szintén felkínálja: *Create in browser*); a megnyíló oldalon a **Create pull request** gomb hozza létre a kérést. A csapattársaid megnézhetik, mit változtattál, és ha rendben van, a **Merge pull request**, majd a **Confirm merge** gomb fésüli be az alapágba. Utána a gépeden válts az alapágra, és **Pull**. Akkor érdemes így dolgozni, ha a csapatban megegyeztek, hogy az alapágba csak olyan munka kerül, amelyet más is átnézett.
+**Jó tudni**: az összefésülést a GitHub weboldalán is kérheted, ez a **pull request**. Az ág feltöltése után a repó főoldalán sárga sáv jelenik meg a **Compare & pull request** gombbal (a Visual Studio a Push utáni kék sávban szintén felkínálja: *Create in browser*); a megnyíló oldalon a **Create pull request** gomb hozza létre a kérést. A csapattársaid megnézhetik, mit változtattál, és ha rendben van, a **Merge pull request**, majd a **Confirm merge** gomb fésüli be az alapágba. Utána a gépeden válts az alapágra, és **Pull**. Akkor érdemes így dolgozni, ha a csapatban megegyeztek, hogy az alapágba csak olyan munka kerül, amelyet más is átnézett. A teljes menetet, a kódátnézéssel együtt, a 10. fejezet mutatja meg.
 
 </div>
 
@@ -549,6 +549,8 @@ Egy feladat az elejétől a végéig, akár a Visual Studio felületén, akár p
 6. a program kipróbálása, Push          az alapágon mindig futó változat van
 7. az ág törlése                        a következő feladathoz új ág
 ```
+
+Ha a csapatban egymás munkáját is átnézitek, a 4–6. lépés helyére pull request kerül: 10. fejezet.
 
 Néhány szabály, amely a legtöbb bajt megelőzi:
 
